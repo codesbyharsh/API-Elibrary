@@ -2,7 +2,19 @@
 
 The backend for [ELibrary](https://github.com/codesbyharsh/elibrary), an online digital library. It stores book PDFs and thumbnails on **AWS S3**, keeps the catalogue in **MongoDB Atlas**, and serves it to the React frontend as JSON.
 
-> **Status:** the hosted instance is offline because the hosting free tier ran out, and the S3 bucket expired with the AWS free tier. The frontend at [elibra.vercel.app](https://elibra.vercel.app/) still shows the interface. Run the API locally with your own credentials to use the full app.
+<p align="center">
+  <a href="https://elibra.vercel.app/"><img src="https://img.shields.io/badge/Frontend-elibra.vercel.app-1F4E79?style=for-the-badge&logo=vercel&logoColor=white" alt="Frontend" /></a>
+  <a href="https://github.com/codesbyharsh/elibrary"><img src="https://img.shields.io/badge/Frontend%20code-elibrary-181717?style=for-the-badge&logo=github&logoColor=white" alt="Frontend repo" /></a>
+</p>
+
+| Part | Where | Status |
+| --- | --- | --- |
+| Frontend (Vercel) | [elibra.vercel.app](https://elibra.vercel.app/) | Live |
+| Admin pages | [elibra.vercel.app](https://elibra.vercel.app/), shown after signing in with the admin account | Live |
+| Backend API (Render) | [api-elibrary.onrender.com](https://api-elibrary.onrender.com) · this repo | Offline: the hosting free tier ran out |
+| S3 storage | AWS | Offline: the AWS free tier expired |
+
+> Because the API and the bucket are offline, the live frontend shows the interface but cannot load or upload books. Run this API locally with your own MongoDB and S3 credentials to use the full app.
 
 ---
 
