@@ -1,108 +1,49 @@
-# 🚀 ELibrary – Backend API (Node.js + Express + MongoDB)
+# 📚 ELibrary API
 
-**ELibrary Backend** is the core server responsible for handling admin operations, book upload/delete, PDF storage, and communication with MongoDB Atlas.  
-> ⚠️ **Note:** The hosted API is currently **stopped** due to hosting / free-tier limits (Render free tier exhausted).
+The backend for [ELibrary](https://github.com/codesbyharsh/elibrary), an online digital library. It stores book PDFs and thumbnails on **AWS S3**, keeps the catalogue in **MongoDB Atlas**, and serves it to the React frontend as JSON.
 
----
-
-## 🎯 Quick Links
-| Platform | Status | Link |
-|----------|--------|------|
-| **Frontend** (Vercel) | 🔥 Active | [https://elibra.vercel.app/](https://elibra.vercel.app/) |
-| **Backend API** (Render) | ⚡ Stopped | [https://api-elibrary.onrender.com](https://api-elibrary.onrender.com) |
-| **Admin Dashboard** | 🔐 Secure | [Admin Login](https://elibra.vercel.app/) |
+> **Status:** the hosted instance is offline because the hosting free tier ran out, and the S3 bucket expired with the AWS free tier. The frontend at [elibra.vercel.app](https://elibra.vercel.app/) still shows the interface. Run the API locally with your own credentials to use the full app.
 
 ---
 
-## 🧩 What this backend does
+## Endpoints
 
-- Admin authentication (simple email/password)
-- Upload books (PDF + metadata)
-- Delete books  
-- Store metadata in MongoDB Atlas  
-- Serve JSON API + PDF URLs to frontend
+| Method | Path | What it does |
+| --- | --- | --- |
+| `POST` | `/upload` | Multipart upload: `file1` is the PDF, `file2` the thumbnail, plus the book's metadata. Both files go to S3; the record goes to MongoDB. |
+| `GET` | `/books` | The catalogue, with S3 URLs for each book |
+| `DELETE` | `/books/:id` | Remove a book |
 
----
+## Tech
 
-## 📁 Project Structure
-```bash
-API-Elibrary/
-├─ controllers/
-├─ middleware/
-├─ models/
-├─ routes/
-├─ uploads/
-├─ server.js
-├─ package.json
-└─ .env
-```
+Node.js, Express, Mongoose, Multer + multer-s3, AWS SDK (S3), CORS. Deployable to Render or Vercel (`vercel.json` included).
 
 ---
 
-## ⚙️ Environment Variables (`.env`)
+## Run locally
 
-```bash
-PORT=5000
-MONGO_URI=your_mongo_atlas_uri
-
-# Admin credentials
-ADMIN_EMAIL=admin@example.com
-
-
-# AWS S3 (if using)
-AWS_ACCESS_KEY=your_aws_access_key
-AWS_SECRET_KEY=your_aws_secret_key
-AWS_BUCKET_NAME=your_bucket_name
-AWS_REGION=your_region
-
-```
-
-# 💻 Local Setup
-# 1. Clone repo
 ```bash
 git clone https://github.com/codesbyharsh/API-Elibrary.git
 cd API-Elibrary
-```
-# 2. Install dependencies
-``` bash
 npm install
 ```
-# 3. Add .env file (use the template above)
+
+`.env`:
+
 ```bash
-Create a .env file in the root directory of the project.
-
-Add the required environment variables inside it.
-
-Sample .env file is provided in the code.
+PORT=5000
+MONGODB_URI=
+S3_UPLOAD_KEY=         # AWS access key with write access to the bucket
+S3_UPLOAD_SECRET=
+S3_UPLOAD_REGION=
 ```
-# 4. Start backend
+
 ```bash
-npm start or nodemon server.js
+npm start              # http://localhost:5000
 ```
-Runs on → http://localhost:5000
 
-
-
----
-### 🙌 Thanks for Checking Out ELibrary Backend — built as a learning full-stack project covering:
-``` bash
-- REST API Architecture
-- Admin/Protected Routes
-- File Upload Handling
-- Cloud Storage (S3/Cloudinary)
-- MongoDB Atlas Integration
-- Hosting on Render
-```
----
-
-**If you want to collaborate, improve this project, or discuss ideas, feel free to connect!**
-
-📧 Email: jadhavh655@gmail.com
-
-💼 GitHub: https://github.com/codesbyharsh
-
-🌐 [Portfolio](https://portfolio-harshal-jadhav.vercel.app/)
+Then point the [frontend](https://github.com/codesbyharsh/elibrary) at this URL.
 
 ---
 
-## ⭐ If you liked this project, don’t forget to star the repository!
+**Harshal Jadhav** · [Portfolio](https://portfolio-harshal-jadhav.vercel.app) · [LinkedIn](https://linkedin.com/in/codesbyharsh) · jadhavh655@gmail.com
